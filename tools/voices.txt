@@ -1,0 +1,14 @@
+# The ElevenLabs voice lines, in the order each character's recording speaks them.
+# One recording per character, lines split at the long pauses, saved as sounds\voice\<id>_<key>.wav.
+# Format:  id | ElevenLabs voice | keys in order
+owner_woman | Marie - Warm & Expressive (Bv9P233zucGXSrswwl5g) | ride vet groomer comeback calla0 calla1 calla2 callb0 callb1 callb2 treat collar ew dasher gotcha timetovet timetogroomer missed comehere groomerback grunt
+owner_man | John - Brooklyn native (Bhv3xHWjiDw4Wlipcg1u) | ride vet groomer comeback calla0 calla1 calla2 callb0 callb1 callb2 treat collar ew dasher gotcha timetovet timetogroomer missed comehere groomerback grunt
+teen_girl | Shannon B - Sad Emo Teenage Girl (wVOQaU8CfoRJqCWsxoLv) | call0 call1 call2 treat collar ew dasher gotcha timetovet timetogroomer grunt
+teen_boy | Sheldon - Quirky, Clever, Enthusiastic (ujcXHLWtGPYXnqBoMBgg) | call0 call1 call2 treat collar ew dasher gotcha timetovet timetogroomer grunt
+neighbor | Carol - Relatable, Real, Cool, Senior (5u41aNhyCU6hXOcjPPv0) | call0 call1 call2 treat collar ew dasher gotcha timetovet timetogroomer grunt
+neighbor2 | HorHey (JS8l7lQwh35gDnA8DTXd) | call0 call1 call2 treat collar ew dasher gotcha timetovet timetogroomer grunt
+mail | Mike Deez (Rg4XV3qXKlY47ziGnBjL) | call0 call1 call2 treat collar ew dasher gotcha timetovet timetogroomer grunt
+control | Nick - Deep, Warm & Confident (i7oCeRHIZbW2A6cmVWY9) | call0 call1 call2 treat collar ew dasher gotcha timetovet timetogroomer grunt
+# Extra takes: <id>+<name> is the take voice-takes\<id>+<name>.mp3, split into the same <id>_<key>.wav files.
+owner_woman+last | Marie - Warm & Expressive (Bv9P233zucGXSrswwl5g) | callc0 callc1
+owner_man+last | John - Brooklyn native (Bhv3xHWjiDw4Wlipcg1u) | callc0 callc1
