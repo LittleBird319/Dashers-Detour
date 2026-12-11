@@ -45,6 +45,7 @@ namespace DashersDetour
                 OpeningAndHeadStart();
                 IdleGetsCaught();
                 BowDodges();
+                LateBowDodges();
                 CollarWiggle();
                 StatusKeys();
                 PauseFreezes();
@@ -88,6 +89,21 @@ namespace DashersDetour
             Console.WriteLine("      phase " + g.Phase + ", grabbed " + (g.GrabbedBy != null) + ", grab left " + g.GrabLeft + ", end ready " + g.EndReady);
             Check(g.Phase == Phase.Lost, "without wiggling, a grab ends the game");
             Check(g.EndReady && g.Ending.Contains("Dasher lasted"), "the end screen says how long he lasted: " + g.Ending);
+        }
+
+        static void LateBowDodges()
+        {
+            var g = NewGame();
+            g.SkipOpening();
+            bool bowed = false; float lateBy = 0;
+            Run(g, 40, (x, t) =>
+            {
+                if (x.Chasers.Count == 0) return;
+                var c = x.Chasers[0];
+                if (!bowed && c.Lunge >= 0 && c.Lunge < 0.1f) { lateBy = Chaser.LungeWindup - c.Lunge; x.KeyDown(Keys.Space, false); bowed = true; }
+            });
+            Check(bowed && lateBy > 0.75f, "a lunge came, and Space was pressed " + lateBy.ToString("0.00") + " s after the grunt");
+            Check(g.Chasers[0].Dodged >= 1, "a play bow that late still makes the owner miss");
         }
 
         static void BowDodges()

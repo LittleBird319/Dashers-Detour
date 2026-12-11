@@ -2,6 +2,7 @@
 //   tools.exe scan <file>...                     lists the separate takes in each recording
 //   tools.exe cut <in> <out.wav> <start> <end> [gain] [fade]   cuts a take out as 16-bit 44.1 kHz mono
 //   tools.exe split <in> <folder> <prefix> <key>...   one file per line of a multi-line recording: <folder>\<prefix>_<key>.wav
+//   tools.exe grains <in> <folder> <prefix> <first> <count> <length>   cuts single hits (footfalls) out as <prefix><n>.wav
 // Seconds may have decimals. The gain multiplies the level; the result is also normalised to -3 dB peak
 // unless the gain is given. OGG files are read with NVorbis.
 
@@ -26,6 +27,11 @@ static class SoundTool
                 float gain = args.Length > 5 ? float.Parse(args[5], Inv) : 0;
                 float fade = args.Length > 6 ? float.Parse(args[6], Inv) : 0.01f;
                 Cut(args[1], args[2], double.Parse(args[3], Inv), double.Parse(args[4], Inv), gain, fade);
+                return 0;
+            }
+            if (args.Length >= 7 && args[0] == "grains")
+            {
+                Grains(args[1], args[2], args[3], int.Parse(args[4]), int.Parse(args[5]), double.Parse(args[6], Inv));
                 return 0;
             }
             if (args.Length >= 5 && args[0] == "split")
@@ -193,6 +199,53 @@ static class SoundTool
             using (var wr = new WaveFileWriter(output, new WaveFormat(44100, 16, 1)))
                 wr.WriteSamples(o, 0, o.Length);
             Console.WriteLine(string.Format(Inv, "{0,-28} {1,6:0.00} - {2,6:0.00}  ({3:0.00}s)", Path.GetFileName(output), sa / 44100.0, sb / 44100.0, o.Length / 44100.0));
+        }
+    }
+
+    // Cuts the strongest separate hits (footfalls, taps) out of a recording, one file each:
+    // <folder>\<prefix><n>.wav, numbered from <first>. Each starts 10 ms before the hit and lasts <length> seconds.
+    static void Grains(string input, string folder, string prefix, int first, int count, double length)
+    {
+        var s = Load(input);
+        int win = 220, nw = s.Length / win;   // 5 ms windows
+        var e = new double[nw];
+        for (int w = 0; w < nw; w++) { double sum = 0; for (int i = 0; i < win; i++) sum += s[w * win + i] * s[w * win + i]; e[w] = Math.Sqrt(sum / win); }
+        // A hit: a window much louder than the 30 ms before it.
+        var hits = new List<int[]>();   // window, strength (x1000)
+        for (int w = 6; w < nw - 1; w++)
+        {
+            double before = 1e-6; for (int k = w - 6; k < w; k++) before = Math.Max(before, e[k]);
+            if (e[w] > before * 2.5 && e[w] >= e[w + 1] * 0.7) hits.Add(new[] { w, (int)(e[w] * 100000) });
+        }
+        hits.Sort((x, y) => y[1].CompareTo(x[1]));
+        var chosen = new List<int>();
+        int gap = (int)(0.15 * 44100 / win), len = (int)(length * 44100);
+        foreach (var h in hits)
+        {
+            if (chosen.Count >= count) break;
+            bool clear = true; foreach (var c in chosen) if (Math.Abs(c - h[0]) < gap) clear = false;
+            if (clear && h[0] * win + len < s.Length) chosen.Add(h[0]);
+        }
+        chosen.Sort();
+        int n = first;
+        foreach (var c in chosen)
+        {
+            int a = Math.Max(0, c * win - 441);
+            var o = new float[len];
+            float pk = 1e-6f;
+            for (int i = 0; i < len; i++) { o[i] = s[a + i]; pk = Math.Max(pk, Math.Abs(o[i])); }
+            int f = len / 3;
+            for (int i = 0; i < len; i++)
+            {
+                float g = 0.8f / pk;
+                if (i < 44) g *= i / 44f;
+                if (i >= len - f) g *= (float)(len - 1 - i) / f;
+                o[i] *= g;
+            }
+            string output = Path.Combine(folder, prefix + n + ".wav");
+            using (var wr = new WaveFileWriter(output, new WaveFormat(44100, 16, 1))) wr.WriteSamples(o, 0, o.Length);
+            Console.WriteLine(string.Format(Inv, "{0}  from {1:0.00}s", Path.GetFileName(output), a / 44100.0));
+            n++;
         }
     }
 

@@ -4,7 +4,7 @@ An audio game for Windows. Dasher is an escape artist who must stay free for one
 
 ## Keys
 
-- Arrow keys: move. Hold Shift to run.
+- Arrow keys: move. Hold either Shift key, left or right, while moving to run. Dasher's paws click faster when he runs.
 - Space: play bow (Catch Me If You Can). Press it as a chaser lunges.
 - S: sniff. H: hide. B: bark. Hold G: swallow a grumble.
 - At a snack: 1 gulp it, 2 savor it, 3 grab and go.
@@ -41,5 +41,7 @@ Additional sounds: Joseph SARDIN - BigSoundBank.com (CC0): cat meow, ducks, frog
 From Freesound, all CC0: "Angry Cat" by Kinoton, "Red_Squirrel_chatter" by philberts, "Sprinkler" by bsumusictech, "EffortNoise" by Keskaowl, "Stomp" by 000600, "Dog Sniffing (Near Distance)" by ralph.whitehead.
 
 The toddler saying "Doggy!" is Kahlan (pronounced Kaylan), recorded by her family when she was little.
+
+Dasher's paw steps: cut from two ElevenLabs sound effects of a dog walking on concrete (`voice-takes\paws_a.mp3` and `paws_b.mp3`).
 
 Voices: made with ElevenLabs (eleven_v4) from its voice library: Marie and John (the owner), Shannon B and Sheldon (the teenager), Carol (Mrs. Henderson), HorHey (Mr. Ortiz), Mike Deez (the mail carrier) and Nick (animal control). Each character's lines are one recording in `voice-takes`, split into `sounds\voice` by `tools\split-voices.ps1` using the order in `tools\voices.txt`.

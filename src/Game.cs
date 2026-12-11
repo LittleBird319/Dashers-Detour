@@ -24,6 +24,7 @@ namespace DashersDetour
         public float KnowsFor;       // seconds left of knowing where Dasher is
         public float Stunned, LineTimer, StepTimer, WanderTimer, HuffTimer, TreatTimer, RecoilTimer;
         public float Lunge = -1;     // windup seconds left, or -1
+        public const float LungeWindup = 0.9f;   // from the grunt to the grab: the time to press Space
         public int Dodged; public bool Arrived;
         public Snack Bait; public float GiveawayTimer, BaitTime;
         public Voice Van;
@@ -310,7 +311,7 @@ namespace DashersDetour
         public static readonly string[] HelpLines =
         {
             "Arrow keys: move.",
-            "Hold Shift: run.",
+            "Hold either Shift key while moving: run.",
             "Space: play bow, Catch Me If You Can. Press it as a chaser lunges.",
             "S: sniff.",
             "H: hide.",
@@ -500,7 +501,7 @@ namespace DashersDetour
             {
                 var c = s.BaitBy; c.Bait = null;
                 c.KnowsFor = 10; c.LastKnown = Pos;
-                if (c.Lunge < 0 && c.Stunned <= 0) { c.Lunge = 0.6f; Grunt(c, 0.9f); }
+                if (c.Lunge < 0 && c.Stunned <= 0) { c.Lunge = Chaser.LungeWindup + 0.1f; Grunt(c, 0.9f); }
             }
         }
 
@@ -653,7 +654,8 @@ namespace DashersDetour
                 if (_stepTimer <= 0)
                 {
                     _stepTimer = Running ? 0.17f : 0.3f;
-                    var v = Audio.Play(World.InWater(Pos) ? "wade" : "step", Running ? 0.3f : 0.18f, 0, false, Bus.Fx, 1.5f * Audio.RandomRate());
+                    bool wet = World.InWater(Pos);
+                    var v = Audio.Play(wet ? "wade" : "paw", Running ? 0.6f : 0.45f, 0, false, Bus.Fx, (wet ? 1.5f : 1f) * Audio.RandomRate());
                     if (World.InWater(Pos)) { v.Volume = 0.15f; v.Stop(0.25f); }
                     if (Collar && Rng.Next(2) == 0) Audio.Play("tags", Running ? 0.3f : 0.15f, 0, false, Bus.Fx, Audio.RandomRate(0.1f));
                 }
@@ -1080,7 +1082,7 @@ namespace DashersDetour
                         continue;
                     }
                     if (d < 5.5f && c.HuffTimer <= 0) { c.HuffTimer = 4; Audio.Play("huff", 0.7f); Ripple(Pos, "huff", 1.5f); }
-                    if (d < 2.1f) { c.Lunge = 0.45f; Grunt(c, 0.9f, 10); }
+                    if (d < 2.1f) { c.Lunge = Chaser.LungeWindup; Grunt(c, 0.9f, 10); }
                 }
             }
         }
@@ -1297,7 +1299,7 @@ namespace DashersDetour
                     if (_stepTimer <= 0)
                     {
                         _stepTimer = 0.3f;
-                        Audio.Play("step", 0.2f, 0, false, Bus.Fx, 1.5f);
+                        Audio.Play("paw", 0.45f, 0, false, Bus.Fx, Audio.RandomRate());
                         if (Collar) Audio.Play("tags", 0.3f);
                     }
                 }

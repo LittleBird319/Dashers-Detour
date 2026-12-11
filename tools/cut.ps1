@@ -91,3 +91,7 @@ foreach ($c in $more) {
   $fade = if ($c.Count -gt 5) { $c[5] } else { 0.01 }
   & $t cut $c[1] "$out\$($c[0]).wav" $c[2] $c[3] $gain $fade
 }
+
+# Dasher's own paw steps: single footfalls cut from two ElevenLabs sound effect clips of a dog walking on concrete.
+& $t grains "$PSScriptRoot\..\voice-takes\paws_a.mp3" $out paw 0 5 0.14
+& $t grains "$PSScriptRoot\..\voice-takes\paws_b.mp3" $out paw 5 5 0.14

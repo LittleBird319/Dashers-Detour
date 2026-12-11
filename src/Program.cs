@@ -122,12 +122,21 @@ namespace DashersDetour
             _quitAsked = false;
         }
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
+
         void Tick()
         {
             double t = _watch.Elapsed.TotalSeconds;
             float dt = (float)Math.Min(0.05, t - _last);
             _last = t;
-            if (_game != null) _game.Update(dt);
+            if (_game != null)
+            {
+                // Shift is read straight from the keyboard each frame: a Shift press doesn't always arrive
+                // as a key message (screen readers and Windows treat it as a modifier).
+                bool shift = ActiveForm == this && (GetAsyncKeyState(0x10) & 0x8000) != 0;   // 0x10: either Shift
+                if (shift) _game.Held.Add(Keys.ShiftKey); else _game.Held.Remove(Keys.ShiftKey);
+                _game.Update(dt);
+            }
             Invalidate();
         }
 
