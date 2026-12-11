@@ -10,7 +10,7 @@ An audio game for Windows. Dasher is an escape artist who must stay free for one
 - At a snack: 1 gulp it, 2 savor it, 3 grab and go.
 - When grabbed: tap left and right quickly to wiggle out of the collar (once per game).
 - E: energy. T: time free. R: time remaining. W: where am I. P: pause.
-- F1: pause and list the keys. Then the up and down arrows read them one at a time (Home and End jump to the first and last), and Escape closes the list. F2 and F3: background sounds quieter and louder. F4 and F5: all sounds quieter and louder. F6: high contrast. F7 and F8: zoom. F9: check for updates. Escape: quit.
+- F1: pause and list the keys. Then the up and down arrows read them one at a time (Home and End jump to the first and last), and Escape closes the list. F2 and F3: background sounds quieter and louder. F4 and F5: all sounds quieter and louder. F6: high contrast. F7 and F8: zoom. F9: check for updates. F10: open this help page in your web browser, with headings to move between. Escape: quit.
 
 ## Installing and updating
 

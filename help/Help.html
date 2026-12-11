@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasher&#x27;s Detour help</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; line-height: 1.5; max-width: 52em; margin: 1em auto; padding: 0 1em; color: #1b1b1b; background: #fff; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { border-bottom: 2px solid #4d7a2a; padding-bottom: .2em; margin-top: 2em; }
+kbd { font-family: Consolas, monospace; background: #eef3e6; border: 1px solid #a5bb86; border-radius: 3px; padding: 0 .3em; }
+a { color: #0b4fa8; }
+nav ul { columns: 2; }
+@media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } a { color: #8ab4ff; } kbd { background: #1f2a14; border-color: #5b7440; } }
+@media (forced-colors: active) { h2 { border-bottom-color: CanvasText; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Dasher&#x27;s Detour help</h1>
+<p>An audio game for Windows. Dasher is an escape artist who must stay free for one in-game hour (12 real minutes) so he misses his trip to the vet or the groomer. Everything can be played by ear, and everything heard has something to see.</p>
+<p>In a screen reader, press H to move from heading to heading. In the game, F1 reads the keys aloud and F10 opens this page.</p>
+</header>
+<nav aria-label="Contents">
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#installing-and-updating">Installing and updating</a></li>
+<li><a href="#sounds">Sounds</a></li>
+</ul>
+</nav>
+<main>
+<h2 id="keys">Keys</h2>
+<ul>
+<li><kbd>Arrow keys</kbd>: move. Hold either Shift key, left or right, while moving to run. Dasher's paws click faster when he runs.</li>
+<li><kbd>Space</kbd>: play bow (Catch Me If You Can). Press it as a chaser lunges.</li>
+<li><kbd>S</kbd>: sniff. H: hide. B: bark. Hold G: swallow a grumble.</li>
+<li><kbd>At a snack</kbd>: 1 gulp it, 2 savor it, 3 grab and go.</li>
+<li><kbd>When grabbed</kbd>: tap left and right quickly to wiggle out of the collar (once per game).</li>
+<li><kbd>E</kbd>: energy. T: time free. R: time remaining. W: where am I. P: pause.</li>
+<li><kbd>F1</kbd>: pause and list the keys. Then the up and down arrows read them one at a time (Home and End jump to the first and last), and Escape closes the list. F2 and F3: background sounds quieter and louder. F4 and F5: all sounds quieter and louder. F6: high contrast. F7 and F8: zoom. F9: check for updates. F10: open this help page in your web browser, with headings to move between. Escape: quit.</li>
+</ul>
+<h2 id="installing-and-updating">Installing and updating</h2>
+<p>Run <code>DashersDetour-Setup-X.Y.exe</code>. It installs just for you (no administrator prompt) into AppData\Local\Programs\Dasher's Detour, with a Start menu shortcut. Your best time and settings, in AppData\Roaming\Dasher's Detour, are never touched by installing, updating or uninstalling.</p>
+<p>When the game opens it quietly checks GitHub for a newer version and says so if there is one. Press F9 at any time to check and install: the game asks first, downloads the installer, checks its fingerprint against the published one, then closes, updates and opens again.</p>
+<h2 id="sounds">Sounds</h2>
+<p><code>tools\cut.ps1</code> cuts the game's sounds out of recordings in Downloads, using <code>tools\Sounds.cs</code> (build it as the script's header says). A sound with no recording yet gets a simple made-up stand-in, so the game always plays. Spoken lines use a Windows voice until a recording is placed in <code>sounds\voice\&lt;speaker&gt;_&lt;line&gt;.wav</code>.</p>
+<p>Recordings: dog sounds, bell and screen door from a sound effects library in Downloads; footsteps, cloth, creaks and metal from Kenney's RPG and Casino audio packs (CC0); squeaky toy (breviceps, Freesound) and creek loop (vkproduktion, Freesound); crunch, wading, sighs and birds reused from earlier projects; door sounds and swishes from Downloads.</p>
+<p>Additional sounds: Joseph SARDIN - BigSoundBank.com (CC0): cat meow, ducks, frog, swing, children in a park, frying pan, mower, street traffic, suburb, small dogs growling, burps, landline ringtone, car starting, truck engine, toddler laughing.</p>
+<p>From Freesound, all CC0: "Angry Cat" by Kinoton, "Red_Squirrel_chatter" by philberts, "Sprinkler" by bsumusictech, "EffortNoise" by Keskaowl, "Stomp" by 000600, "Dog Sniffing (Near Distance)" by ralph.whitehead.</p>
+<p>The toddler saying "Doggy!" is Kahlan (pronounced Kaylan), recorded by her family when she was little.</p>
+<p>Dasher's paw steps: cut from two ElevenLabs sound effects of a dog walking on concrete (<code>voice-takes\paws_a.mp3</code> and <code>paws_b.mp3</code>).</p>
+<p>Voices: made with ElevenLabs (eleven_v4) from its voice library: Marie and John (the owner), Shannon B and Sheldon (the teenager), Carol (Mrs. Henderson), HorHey (Mr. Ortiz), Mike Deez (the mail carrier) and Nick (animal control). Each character's lines are one recording in <code>voice-takes</code>, split into <code>sounds\voice</code> by <code>tools\split-voices.ps1</code> using the order in <code>tools\voices.txt</code>.</p>
+</main>
+</body>
+</html>

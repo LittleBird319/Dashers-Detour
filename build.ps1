@@ -16,6 +16,7 @@ $refs = @('-nostdlib', "-r:$R\mscorlib.dll", "-r:$R\System.dll", "-r:$R\System.C
   "-r:$R\System.Net.Http.dll", "-r:$R\System.Runtime.Serialization.dll", "-r:$R\System.Xml.dll", "-r:$speech", '-r:lib\NAudio.Core.dll', '-r:lib\NAudio.WinMM.dll', '-r:lib\NVorbis.dll')
 $app = Get-ChildItem src\*.cs | ForEach-Object { 'src\' + $_.Name }
 Copy-Item lib\*.dll build\
+if (Test-Path help\Help.html) { Copy-Item help\Help.html build\ }
 New-Item -ItemType Directory -Force build\sounds | Out-Null
 Copy-Item sounds\* build\sounds\ -Recurse -Force
 

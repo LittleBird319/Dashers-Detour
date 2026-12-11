@@ -187,6 +187,8 @@ namespace DashersDetour
                     Speech.Say("Zoom " + (int)Math.Round(_stats.Zoom * 100) + " percent"); return true;
                 case Keys.F9:
                     InstallUpdate(); return true;
+                case Keys.F10:
+                    OpenHelpPage(); return true;
                 case Keys.Escape:
                     if (_game.Phase == Phase.Won || _game.Phase == Phase.Lost || _quitAsked) { Close(); return true; }
                     if (!_game.Paused) _game.TogglePause();
@@ -204,6 +206,20 @@ namespace DashersDetour
         }
 
         static float Clamp(float v) { return (float)Math.Round(Math.Max(0, Math.Min(1, v)), 2); }
+
+        // F10: the help page (headings to move between) in the web browser. A game in progress waits, as with F1.
+        void OpenHelpPage()
+        {
+            string page = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Help.html");
+            if (!System.IO.File.Exists(page)) { Speech.Say("The help page could not be found."); return; }
+            try
+            {
+                _game.AutoPause();
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(new Uri(page).AbsoluteUri) { UseShellExecute = true });
+                Speech.Say("The help page is open in your web browser." + (_game.Paused ? " The game is paused. Press P to keep playing." : ""));
+            }
+            catch (Exception) { Speech.Say("The help page could not be opened."); }
+        }
 
         // ---------- updates ----------
 

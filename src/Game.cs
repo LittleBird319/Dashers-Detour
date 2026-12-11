@@ -330,6 +330,7 @@ namespace DashersDetour
             "F6: high contrast.",
             "F7 and F8: zoom.",
             "F9: check for updates.",
+            "F10: open the help page in your web browser.",
             "Escape: quit.",
         };
         public static readonly string HelpText = string.Join(" ", HelpLines);
