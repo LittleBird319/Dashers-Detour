@@ -25,3 +25,7 @@ if (Test-Path $man) {
     & "$PSScriptRoot\bin\tools.exe" cut $man (Join-Path $out "owner_man_$($c[0]).wav") $c[1] $c[2] 0 0.01
   }
 }
+
+# The toddler's "Doggy!" is Kahlan (said "Kaylan") at about two, from the family recording "39 hi-from-kahlan.mp3".
+$kid = Join-Path (Split-Path $root) '39 hi-from-kahlan.mp3'
+if (Test-Path $kid) { & "$PSScriptRoot\bin\tools.exe" cut $kid (Join-Path $out 'toddler_doggy.wav') 123.35 124.70 0 0.02 }

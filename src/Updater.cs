@@ -23,7 +23,7 @@ namespace DashersDetour
 
     public static class Updater
     {
-        public const string Version = "1.0";
+        public const string Version = "1.1";
         const string Feed = "https://github.com/LittleBird319/Dashers-Detour/releases/latest/download/update.json";
         const string Releases = "https://github.com/LittleBird319/Dashers-Detour/releases/download/";
 
