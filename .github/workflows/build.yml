@@ -23,9 +23,9 @@ jobs:
           if (-not (Test-Path 'C:\Program Files\Mono\bin\mcs.bat')) { throw 'Mono did not install where build.ps1 expects it' }
           if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { throw 'NSIS did not install where build.ps1 expects it' }
 
-      - name: Build and test
+      - name: Build
         shell: pwsh
-        run: ./build.ps1
+        run: ./build.ps1 -SkipTests
 
       - uses: actions/upload-artifact@v4
         with:

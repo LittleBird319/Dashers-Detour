@@ -2,7 +2,7 @@
 # Needs Mono (winget install Mono.Mono).
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
-param([string]$Repo = $PSScriptRoot)
+param([string]$Repo = $PSScriptRoot, [switch]$SkipTests)   # -SkipTests: for GitHub, whose machines have no sound device
 $ErrorActionPreference = 'Stop'
 Set-Location $Repo
 $mono = 'C:\Program Files\Mono'
@@ -21,12 +21,14 @@ New-Item -ItemType Directory -Force build\sounds | Out-Null
 Copy-Item sounds\* build\sounds\ -Recurse -Force
 
 # Tests: silent games played with scripted keys.
+if (-not $SkipTests) {
 & $mcs -langversion:7 @refs -main:DashersDetour.SimTest -out:build\tests.exe @app tests\SimTest.cs
 if ($LASTEXITCODE) { throw "tests did not compile" }
 Copy-Item src\App.config build\tests.exe.config
 Push-Location build; & .\tests.exe; $t = $LASTEXITCODE; Pop-Location
 Remove-Item build\tests.exe, build\tests.exe.config
 if ($t) { throw "tests failed" }
+}
 
 & $mcs -target:winexe -langversion:7 -optimize+ @refs "-out:build\Dashers Detour.exe" @app
 if ($LASTEXITCODE) { throw "app did not compile" }
