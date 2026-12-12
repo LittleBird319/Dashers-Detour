@@ -1,0 +1,47 @@
+name: Build and release
+
+# Builds Dasher's Detour on Windows with build.ps1. When the version in src/Updater.cs has no release yet,
+# the installer and update.json are published as that release, which is what the game's updater reads.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Mono and NSIS
+        shell: pwsh
+        run: |
+          choco install mono nsis -y --no-progress
+          if (-not (Test-Path 'C:\Program Files\Mono\bin\mcs.bat')) { throw 'Mono did not install where build.ps1 expects it' }
+          if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { throw 'NSIS did not install where build.ps1 expects it' }
+
+      - name: Build and test
+        shell: pwsh
+        run: ./build.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DashersDetour-Setup
+          path: |
+            dist/DashersDetour-Setup-*.exe
+            dist/update.json
+
+      - name: Publish the release, once per version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = ([regex]::Match((Get-Content src\Updater.cs -Raw), 'Version = "([0-9.]+)"')).Groups[1].Value
+          gh release view "v$v" *> $null
+          if ($LASTEXITCODE -eq 0) { "v$v is already released; nothing to publish."; $global:LASTEXITCODE = 0; exit 0 }
+          $global:LASTEXITCODE = 0
+          gh release create "v$v" "dist/DashersDetour-Setup-$v.exe" dist/update.json --title "Dasher's Detour $v" --generate-notes --latest --target $env:GITHUB_SHA
+          if ($LASTEXITCODE) { throw 'release failed' }
