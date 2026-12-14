@@ -32,7 +32,18 @@ namespace DashersDetour
             }
         }
 
-        [STAThread]
+        static void GrabbedSquirrelGoes()
+        {
+            var g = NewGame(); g.SkipOpening(); Run(g, 3);
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var sq = new Animal { Kind = "squirrel", Pos = g.Pos + new Vec(3, 0) }; g.Animals.Add(sq);
+            g.Tempt = new Temptation { Kind = "squirrel", Where = () => sq.Pos, Source = sq, Left = 3 };
+            g.GetType().GetMethod("DropTemptation", flags).Invoke(g, null);
+            Run(g, 5);
+            Check(!g.Animals.Contains(sq), "a squirrel from a cut-off temptation leaves");
+        }
+
+                [STAThread]
         static int Main()
         {
             Speech.Muted = true;
@@ -55,6 +66,7 @@ namespace DashersDetour
                 LeaveIt();
                 Hiding();
                 RunningForAnHourWins();
+                GrabbedSquirrelGoes();
             }
             catch (Exception e) { Console.WriteLine("FAIL  crashed: " + e); _fail++; }
             Audio.Shutdown();

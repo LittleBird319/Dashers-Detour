@@ -369,7 +369,7 @@ namespace DashersDetour
             return true;
         }
 
-        public void AutoPause() { if (!Paused && (Phase == Phase.Playing || Phase == Phase.Opening)) TogglePause(); }
+        public void AutoPause() { Held.Clear(); if (!Paused && (Phase == Phase.Playing || Phase == Phase.Opening)) TogglePause(); }
 
         public string FreeFor()
         {
@@ -472,6 +472,7 @@ namespace DashersDetour
                 {
                     PlayAt(a.IsCat ? "hiss" : "squirrel", a.Pos, 0.7f);
                     a.Gone = 45; Speech.Say(Cap(a.Name) + " runs off.");
+                    if (Tempt != null && Tempt.Source == a) Tempt = null;
                 }
                 else if (a.Kind == "beagle") { PlayAt("beagle_howl", a.Pos, 0.9f); Noise(a.Pos, 22, "howl"); a.Follow = 12; }
                 else if (a.Kind == "skunk") Spray(a);
@@ -1123,7 +1124,7 @@ namespace DashersDetour
                 if (Collar)
                 {
                     GrabbedBy = c; GrabLeft = 2.5f; _wiggles = 0; _lastWiggle = Keys.None;
-                    Hidden = null; Pending = null; Tempt = null;
+                    Hidden = null; Pending = null; DropTemptation();
                     Speech.Say("Grabbed by the collar! Tap left and right quickly!");
                 }
                 else Lose(c);
@@ -1139,6 +1140,7 @@ namespace DashersDetour
         {
             _snackTimer -= dt;
             if (_snackTimer <= 0) { _snackTimer = 40; if (Snacks.Count(s => !s.Taken && !s.Bad && !s.Bait) < 9) AddSnack(); }
+            if (Pending != null && Pending.Taken) Pending = null;   // a treat picked up again by whoever set it out
             if (Pending != null || Carrying != null || Eating > 0) return;
             foreach (var s in Snacks)
             {
@@ -1158,6 +1160,15 @@ namespace DashersDetour
                 Speech.Say(Cap(s.Name) + ". 1 gulp, 2 savor, 3 grab and go.");
                 break;
             }
+        }
+
+        // A temptation that's cut short (grabbed, or the squirrel chased off) must take its squirrel with it,
+        // or the squirrel would sit there chattering for the rest of the game.
+        void DropTemptation()
+        {
+            var squirrel = Tempt == null ? null : Tempt.Source as Animal;
+            if (squirrel != null && squirrel.Gone <= 0) squirrel.Gone = 3;
+            Tempt = null;
         }
 
         void StartTemptation(string kind, Func<Vec> where, object source)
